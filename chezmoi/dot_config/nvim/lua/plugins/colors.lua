@@ -1,66 +1,43 @@
-
--- ~/.config/nvim/lua/plugins/colors.lua
 return {
   -- 1. The Core Theme
   {
     "catppuccin/nvim",
     name = "catppuccin",
     priority = 1000,
-    config = function()
-      require("catppuccin").setup({
-        flavour = "mocha", -- latte, frappe, macchiato, mocha
-        transparent_background = true,
-        integrations = {
-          snacks = {
-            enabled = true,
-            indent_scope_color = "mauve",
-          },
-          cmp = true,
-          gitsigns = true,
-          neotree = true,
-          telescope = true,
-          treesitter = true,
-          notify = true,
-          lualine = {
-            all = function(colors)
-              return {
-                normal = {
-                  a = { bg = colors.mauve, fg = colors.base, gui = "bold" }
-                },
-                command = {
-                  a = { bg = colors.mauve, fg = colors.base, gui = "bold" }
-                }
-              }
-            end,
-          }, -- Fixed: Added missing closing bracket and brace for lualine integration
-        },   -- Fixed: Added missing closing brace for integrations
-        custom_highlights = function(colors)
-          return {
-            -- Keeping your original color names intact
-            LineNr = { fg = colors.lavender },
-            CursorLineNr = { fg = colors.yellow, bg = "NONE", style = { "bold" }, blend=80},
-            CursorLine = {  bg="NONE"  },
-
-            -- NeoTree colours
-            NeoTreeRootName       = { fg = colors.mauve, style = { "bold" } },
-            NeoTreeDirectoryName  = { fg = colors.mauve },
-            NeoTreeDirArrowOpen   = { fg = colors.mauve },
-            NeoTreeDirArrowClosed = { fg = colors.mauve },
-            NeoTreeDirectoryIcon  = { fg = colors.mauve },
-            NeoTreeFileIcon       = { fg = colors.mauve },
-
-            -- Force Snacks Dashboard elements to match the mauve accent
-            SnacksDashboardHeader = { fg = colors.mauve },
-            SnacksDashboardFile   = { fg = colors.mauve },
-            SnacksDashboardDesc   = { fg = colors.mauve },
-            SnacksDashboardIcon   = { fg = colors.mauve },
-
-            -- If you also use the Snacks Picker and want the search match in mauve
-            SnacksPickerMatch     = { fg = colors.mauve },
-          }
-        end,
-      })
-
+    opts = {
+      flavour = "mocha",
+      transparent_background = true,
+      color_overrides = {
+        mocha = {
+          -- Makes NeoTree, Snacks, Lualine Normal, and UI accents mauve automatically
+          blue = "#cba6f7",
+          mauve = "#89b4fa", -- Original Blue (turns keywords/syntax accents -> Blue)
+        },
+      },
+      integrations = {
+        cmp = true,
+        gitsigns = true,
+        neotree = true,
+        telescope = true,
+        treesitter = true,
+        notify = true,
+        snacks = {
+          enabled = true,
+          indent_scope_color = "mauve",
+        },
+      },
+      custom_highlights = function(colors)
+        return {
+          LineNr = { fg = colors.lavender },
+          CursorLineNr = { fg = colors.yellow, bg = "NONE", style = { "bold" } },
+          CursorLine = { bg = "NONE" },
+          -- Only keep Lualine command mode since it uses peach by default
+          lualine_a_command = { bg = colors.mauve, fg = colors.base, style = { "bold" } },
+        }
+      end,
+    },
+    config = function(_, opts)
+      require("catppuccin").setup(opts)
       vim.cmd.colorscheme("catppuccin-mocha")
     end,
   },
@@ -68,33 +45,25 @@ return {
   -- 2. The Status Line
   {
     "nvim-lualine/lualine.nvim",
-    dependencies = {
-      "nvim-tree/nvim-web-devicons",
-      "catppuccin/nvim",
-    },
-    config = function()
-      require("lualine").setup({
-        globalstatus=true,
-        options = {
-          component_separators = { left = "│", right = "│" },
-          section_separators = { left = "", right = "" },
-          globalstatus = true,
-        },
-        sections = {
-          lualine_x = {
-            {
-              function()
-                local reg = vim.fn.reg_recording()
-                return reg ~= "" and ("recording @" .. reg) or ""
-              end,
-            },
+    dependencies = { "nvim-tree/nvim-web-devicons", "catppuccin/nvim" },
+    opts = {
+      options = {
+        theme = "catppuccin-nvim",
+        globalstatus = true,
+        component_separators = { left = "│", right = "│" },
+        section_separators = { left = "", right = "" },
+      },
+      sections = {
+        lualine_x = {
+          {
+            function()
+              local reg = vim.fn.reg_recording()
+              return reg ~= "" and ("recording @" .. reg) or ""
+            end,
           },
-          lualine_y ={
-            "fileformat",
-            "filetype",
-        }
         },
-      })
-    end,
+        lualine_y = { "fileformat", "filetype" },
+      },
+    },
   },
 }

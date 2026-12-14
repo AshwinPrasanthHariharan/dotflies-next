@@ -3,10 +3,9 @@
 #=================================
 # LAUNCHERS & APPLICATIONS
 #=================================
-
-"mod+return" = "spawn paw"
+"mod+alt+return" = "spawn ghostty +new-window"
+"mod+return" = "spawn kitty --single-instance"
 "mod+Space" = "spawn noctalia msg panel-toggle launcher"
-
 
 #=================================
 # WINDOW FOCUS / NAVIGATION
@@ -37,35 +36,28 @@
 #=================================
 
 # Move window vertically
-"mod+shift+down" = "window-move-down"
-"mod+shift+up"   = "window-move-up"
+"mod+alt+down" = "window-move-down"
+"mod+alt+up"   = "window-move-up"
 
 # Consume / expel horizontally
-"mod+shift+left"  = "window-consume-or-expel-left"
-"mod+shift+right" = "window-consume-or-expel-right"
+"mod+alt+left"  = "window-consume-or-expel-left"
+"mod+alt+right" = "window-consume-or-expel-right"
 
 # Vim-style equivalents
-"mod+shift+j" = "window-move-down"
-"mod+shift+k" = "window-move-up"
-"mod+shift+h" = "window-consume-or-expel-left"
-"mod+shift+l" = "window-consume-or-expel-right"
+"mod+alt+j" = "window-move-down"
+"mod+alt+k" = "window-move-up"
+"mod+alt+h" = "window-consume-or-expel-left"
+"mod+alt+l" = "window-consume-or-expel-right"
 
-# Explicit consume
-"mod+comma"  = "window-consume-left"
-"mod+period" = "window-consume-right"
 
 
 #=================================
 # COLUMNS
 #=================================
 
-# Move between columns
-"alt+left"  = "column-move-left"
-"alt+right" = "column-move-right"
-
 # Vim-style
-"alt+h" = "column-move-left"
-"alt+l" = "column-move-right"
+"mod+comma" = "column-move-left"
+"mod+period" = "column-move-right"
 
 #=================================
 # WINDOW STATE
@@ -73,7 +65,7 @@
 
 # Floating
 "mod+v"       = "window-toggle-floating"
-"mod+shift+v" = "window-focus-switch-floating"
+"mod+alt+v" = "window-focus-switch-floating"
 
 # Pin
 "mod+p" = "window-toggle-pinned"
@@ -82,7 +74,7 @@
 "mod+m" = "window-toggle-maximize-to-edges"
 
 # Fullscreen
-"mod+shift+f" = "window-toggle-fullscreen"
+"mod+alt+f" = "window-toggle-fullscreen"
 
 "Mod+N" = "window-minimize"
 #=================================
@@ -94,7 +86,7 @@
 
 # Cycle primary window extent
 "mod+r"       = "window-cycle-primary-extent"
-"mod+shift+r" = "window-cycle-primary-extent-back"
+"mod+alt+r" = "window-cycle-primary-extent-back"
 
 # Overview
 "mod+o" = { action = "overview-toggle", repeat = false }
@@ -103,10 +95,10 @@
 #=================================
 # WORKSPACES
 #=================================
-"alt+shift+n" = 'column-move-to-workspace-next'
-"alt+n"       = 'workspace-next'
-"alt+p"       = "workspace-previous"
-"alt+shift+p" = "column-move-to-workspace-previous"
+"alt+shift+backspace" = 'column-move-to-workspace-next'
+"alt+backspace"       = 'workspace-next'
+"alt+return"       = "workspace-previous"
+"alt+shift+return" = "column-move-to-workspace-previous"
 
 "mod+MouseBack" ="workspace-next"
 "mod+MouseForward" = "workspace-previous"
@@ -176,7 +168,7 @@
 #=================================
 
 
-# Replace "Mod+Shift+W" with whatever key combination you want
+# Replace "mod+alt+W" with whatever key combination you want
 "alt+W" = "spawn noctalia msg plugin yngwe/wallpaperCarousel:service all toggle"
 
 #=================================
@@ -185,7 +177,7 @@
 
 # Close window
 "mod+q" = "window-close"
-"Alt+mod+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
 # Lock
 "Mod+b" = { action = "spawn noctalia msg session lock" }
@@ -193,8 +185,7 @@
 # Quit Umbriel
 "mod+escape" = "session-quit"
 
-# Toggle shortcut inhibition
-"mod+shift+escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+# Toggle shortcut+alt+escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 # 1. Press Mod + U to enter the layout submap mode
 "Mod+tab" = { action = "submap layout", repeat = false }
 

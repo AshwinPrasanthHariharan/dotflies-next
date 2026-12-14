@@ -17,11 +17,6 @@ map.set(
   "<cmd>Neotree filesystem reveal toggle left<CR>"
 )
 
--- Window Navigation
-map.set("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
-map.set("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
-map.set("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
-map.set("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
 -- Dismiss notifications
 map.set("n", "<leader>ud", "<cmd>NoiceDismiss<CR>", {
   desc = "Dismiss notifications",

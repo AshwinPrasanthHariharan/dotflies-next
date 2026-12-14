@@ -2,6 +2,7 @@ default_mode "Locked"
 tab_name_format "T-{index}"
 pane_frames false
 simplified_ui true
+support_kitty_graphics_protocol true
 
 keybinds clear-defaults=true {
     // Normal typing state: ONLY listens for Ctrl+b and Ctrl+h/j/k/l

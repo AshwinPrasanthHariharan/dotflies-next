@@ -43,23 +43,23 @@ return {
         desc = "Next Buffer",
       })
 
-      map("n", "<leader>bd", "<Cmd>bdelete<CR>", {
+      map("n", "<leader>vd", "<Cmd>bdelete<CR>", {
         desc = "Delete Buffer",
       })
 
-      map("n", "<leader>bp", "<Cmd>BufferLineTogglePin<CR>", {
+      map("n", "<leader>vp", "<Cmd>BufferLineTogglePin<CR>", {
         desc = "Pin Buffer",
       })
 
-      map("n", "<leader>bo", "<Cmd>BufferLineCloseOthers<CR>", {
+      map("n", "<leader>vo", "<Cmd>BufferLineCloseOthers<CR>", {
         desc = "Close Other Buffers",
       })
 
-      map("n", "<leader>br", "<Cmd>BufferLineCloseRight<CR>", {
+      map("n", "<leader>vr", "<Cmd>BufferLineCloseRight<CR>", {
         desc = "Close Buffers to Right",
       })
 
-      map("n", "<leader>bl", "<Cmd>BufferLineCloseLeft<CR>", {
+      map("n", "<leader>vl", "<Cmd>BufferLineCloseLeft<CR>", {
         desc = "Close Buffers to Left",
       })
     end, -- Closes config function

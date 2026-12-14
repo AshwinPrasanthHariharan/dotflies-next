@@ -83,7 +83,7 @@
 
 (deflayer arrow
   _ _ _ _
-  _ _ _ _ _
+  @a @s @d @f _
   left down up right @clear-terminal
   _ _
 )

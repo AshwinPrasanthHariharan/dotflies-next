@@ -30,9 +30,9 @@ return {
     map("n", "<C-l>", splits.move_cursor_right, { desc = "Move right" })
 
     -- Resize Neovim splits and tmux panes
-    map("n", "<C-S-h>", splits.resize_left,  { desc = "Resize left" })
-    map("n", "<C-S-j>", splits.resize_down,  { desc = "Resize down" })
-    map("n", "<C-S-k>", splits.resize_up,    { desc = "Resize up" })
-    map("n", "<C-S-l>", splits.resize_right, { desc = "Resize right" })
+    map("n", "<M-h>", splits.resize_left,  { desc = "Resize left" })
+    map("n", "<M-j>", splits.resize_down,  { desc = "Resize down" })
+    map("n", "<M-k>", splits.resize_up,    { desc = "Resize up" })
+    map("n", "<M-l>", splits.resize_right, { desc = "Resize right" })
  end,
 }

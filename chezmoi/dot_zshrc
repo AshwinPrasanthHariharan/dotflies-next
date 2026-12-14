@@ -1,3 +1,12 @@
+# =======================================
+# COMPLETION SYSTEM
+# =======================================
+
+# Include all Zsh function directories recursively
+fpath=(/usr/share/zsh/functions/**/*(N-/) $fpath)
+autoload -Uz compinit
+compinit
+
 #=======================================
 # PLUGIN MANAGER
 #=======================================
@@ -12,9 +21,6 @@ fi
 eval "$(zoxide init zsh --cmd cd)"
  
 
-if [[ ":$FPATH:" != *":/home/ashwin/.zsh/completions:"* ]];
-   then export FPATH="/home/ashwin/.zsh/completions:$FPATH";
-fi
 # Zsh configuration
 
 #=======================================
@@ -44,7 +50,6 @@ done
 # ENVIRONMENT
 #=======================================
 export TERMINFO="$HOME/.pixi/envs/default/share/terminfo"
-export TERMINAL="pawclient"
 export TERM="xterm"
 #=======================================
 # EDITOR
@@ -61,10 +66,11 @@ path+=(
     "$HOME/.cargo/bin"
     "/usr/local/bin"
     "/usr/bin"
+    "$HOME/.local/share/soar/bin"
 )
-
 #========================================
 # FZF 
 #========================================
 source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh
+export PATH=~/.npm-global/bin:$PATH

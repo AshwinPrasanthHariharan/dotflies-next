@@ -44,10 +44,7 @@ mkagent() {
     ssh-add "$HOME/.ssh/id_ed25519"
 }
 
-git-to-ssh() {
-    local git_bin
-    local current_url
-    local temp
+git-to-ssh() { local git_bin local current_url local temp
     local domain
     local path
     local new_url
@@ -88,7 +85,9 @@ git-to-ssh() {
         return 1
     fi
 }
-
+# -----------------------------------------------------
+# COOL-FASTFETCH FOR LARPING orginal is not disturbed
+# ------------------------------------------------------
 ff() {
     local conf="$HOME/dotfiles/fastfetch/config-short.jsonc"
     local args
@@ -119,7 +118,8 @@ ff() {
 
 
 # --------------------------------------
-# Prompt flag setters
+# Prompt flag setters (NEED ADD A SIMPLE 
+# SLECTION MENU INSTEAD OF TOGGLING FEATURES BY HAND)
 # --------------------------------------
 zu() {
     export ZSSH=1
@@ -137,3 +137,44 @@ zdev() {
 zclean() {
     unset ZPY ZGIT
 }
+ton() {
+    export ZTIMER=1
+}
+
+toff() {
+    export ZTIMER=0
+}
+
+#---------------------------------------
+# herdr-helpers (NEED TO STUDY AND IMPLEMENT)
+#---------------------------------------
+# hss() {
+#     local session
+#
+#     session=$(
+#         {
+#             herdr session list 2>/dev/null
+#             echo "__CREATE_NEW__"
+#         } | fzf \
+#             --prompt="Herdr> " \
+#             --header="Select an existing session or create a new one" \
+#             --query="" \
+#             --print-query
+#     )
+#
+#     [[ -z "$session" ]] && return
+#
+#     session="${session%%$'\n'*}"
+#
+#     if [[ "$session" == "__CREATE_NEW__" ]]; then
+#         read "session?New session name: "
+#     fi
+#
+#     [[ -n "$session" ]] && herdr --session "$session"
+# }
+#
+
+
+
+
+

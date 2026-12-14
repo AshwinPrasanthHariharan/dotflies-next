@@ -24,8 +24,8 @@ config.tab_bar_at_bottom = false -- Tab bar on top like Konsole
 config.hide_tab_bar_if_only_one_tab = true
 
 -- Paddings and Alingment
-local x=10
-local y=5
+local x=14
+local y=8
 config.window_padding = {
   left = x/2 ,
   right = x/2,
