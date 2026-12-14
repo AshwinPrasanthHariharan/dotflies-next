@@ -14,7 +14,7 @@ config.font_rules = fonts.rules
 -- -----------------------------
 -- APPEARANCE & TABS (Konsole-like)
 -- -----------------------------
-config.window_background_opacity = 0.8
+config.window_background_opacity = 1 
 config.default_cursor_style = 'BlinkingBar'
 config.cursor_blink_rate = 500
 config.scrollback_lines = 10000

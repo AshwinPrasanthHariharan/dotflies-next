@@ -1,0 +1,102 @@
+default_mode "Locked"
+tab_name_format "T-{index}"
+pane_frames false
+simplified_ui true
+
+keybinds clear-defaults=true {
+    // Normal typing state: ONLY listens for Ctrl+b and Ctrl+h/j/k/l
+    locked {
+        bind "Ctrl b" { SwitchToMode "Tmux"; }
+        bind "Ctrl space" {SwitchToMode "Tmux"; }
+
+        // Seamless Neovim <-> Zellij pane navigation (no prefix needed)
+        bind "Ctrl h" { MoveFocus "Left"; }
+        bind "Ctrl j" { MoveFocus "Down"; }
+        bind "Ctrl k" { MoveFocus "Up"; }
+        bind "Ctrl l" { MoveFocus "Right"; }
+    }
+
+    // Prefix state (after pressing Ctrl+b): runs 1 action and immediately returns to locked
+    tmux {
+        // Splits (horizontal & vertical)
+        bind "%" "|" { NewPane "Right"; SwitchToMode "Locked"; }
+        bind "\"" "-" { NewPane "Down"; SwitchToMode "Locked"; }
+
+        // Pane navigation & resizing (via prefix)
+        bind "h" "Left"  { MoveFocus "Left"; SwitchToMode "Locked"; }
+        bind "j" "Down"  { MoveFocus "Down"; SwitchToMode "Locked"; }
+        bind "k" "Up"    { MoveFocus "Up"; SwitchToMode "Locked"; }
+        bind "l" "Right" { MoveFocus "Right"; SwitchToMode "Locked"; }
+        bind "H" { Resize "Increase Left"; SwitchToMode "Locked"; }
+        bind "J" { Resize "Increase Down"; SwitchToMode "Locked"; }
+        bind "K" { Resize "Increase Up"; SwitchToMode "Locked"; }
+        bind "L" { Resize "Increase Right"; SwitchToMode "Locked"; }
+
+        // Pane actions: zoom, close, floating scratchpad
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "Locked"; }
+        bind "x" { CloseFocus; SwitchToMode "Locked"; }
+        bind "f" { ToggleFloatingPanes; SwitchToMode "Locked"; }
+
+        // Tabs (tmux windows): create, next, prev, jump 1-9, rename, close
+        bind "c" { NewTab; SwitchToMode "Locked"; }
+        bind "n" { GoToNextTab; SwitchToMode "Locked"; }
+        bind "p" { GoToPreviousTab; SwitchToMode "Locked"; }
+        bind "1" { GoToTab 1; SwitchToMode "Locked"; }
+        bind "2" { GoToTab 2; SwitchToMode "Locked"; }
+        bind "3" { GoToTab 3; SwitchToMode "Locked"; }
+        bind "4" { GoToTab 4; SwitchToMode "Locked"; }
+        bind "5" { GoToTab 5; SwitchToMode "Locked"; }
+        bind "6" { GoToTab 6; SwitchToMode "Locked"; }
+        bind "7" { GoToTab 7; SwitchToMode "Locked"; }
+        bind "8" { GoToTab 8; SwitchToMode "Locked"; }
+        bind "9" { GoToTab 9; SwitchToMode "Locked"; }
+        bind "," { SwitchToMode "RenameTab"; TabNameInput 0; }
+        bind "&" { CloseTab; SwitchToMode "Locked"; }
+
+        // Copy / scrollback mode (Ctrl+b [) & Detach (Ctrl+b d)
+        bind "[" { SwitchToMode "Scroll"; }
+        bind "d" { Detach; }
+
+        // Session switcher popup (Ctrl+b s)
+        bind "s" {
+            LaunchOrFocusPlugin "session-manager" {
+                floating true
+                move_to_focused_tab true
+            };
+            SwitchToMode "Locked"
+        }
+
+        // Send literal Ctrl+b (Ctrl+b Ctrl+b) or cancel prefix (Esc / Ctrl+c)
+        bind "Ctrl b" { Write 2; SwitchToMode "Locked"; }
+        bind "Esc" "Ctrl c" { SwitchToMode "Locked"; }
+    }
+
+    // Minimal Vim-style copy/scroll mode (only reachable via Ctrl+b [)
+    scroll {
+        bind "Esc" "q" "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
+        bind "j" "Down" { ScrollDown; }
+        bind "k" "Up" { ScrollUp; }
+        bind "Ctrl d" { HalfPageScrollDown; }
+        bind "Ctrl u" { HalfPageScrollUp; }
+        bind "g" { ScrollToTop; }
+        bind "G" { ScrollToBottom; }
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
+    }
+
+    search {
+        bind "Esc" "q" { ScrollToBottom; SwitchToMode "Locked"; }
+        bind "n" { Search "down"; }
+        bind "N" { Search "up"; }
+    }
+
+    entersearch {
+        bind "Enter" { SwitchToMode "Search"; }
+        bind "Esc" "Ctrl c" { ScrollToBottom; SwitchToMode "Locked"; }
+    }
+
+    renametab {
+        bind "Enter" { SwitchToMode "Locked"; }
+        bind "Esc" "Ctrl c" { UndoRenameTab; SwitchToMode "Locked"; }
+    }
+}
+show_startup_tips false

@@ -1,10 +1,13 @@
+
 (defcfg
   process-unmapped-keys yes
 )
 
 (defsrc
-  caps lalt spc
-  a s d f j k l ;
+  caps lalt ralt spc
+  a s d f g
+  h j k l ;
+  lsft rsft
 )
 
 (defvar
@@ -28,8 +31,8 @@
     (multi lctl (layer-while-held ctrl))
   )
 
-  ;; Left Alt: Alt layer on hold
-  alt (multi lalt (layer-while-held alt_layer))
+  ;; Alt: Alt layer on hold (used for both lalt and ralt)
+  alt (multi lalt ralt (layer-while-held alt_layer))
 
   ;; Home-row modifiers
   a (tap-hold $tap-time $hold-time a lmet)
@@ -40,23 +43,47 @@
   f (tap-hold $tap-time $hold-time f
     (multi lctl (layer-while-held ctrl))
   )
-  j (tap-hold $tap-time $hold-time j rctl)
+  g (tap-hold $tap-time $hold-time g
+    (layer-while-held arrow)
+  )
+  j (tap-hold $tap-time $hold-time j (multi rctl 
+  (layer-while-held ctrl))
+  )
   k (tap-hold $tap-time $hold-time k rsft)
-  l (tap-hold $tap-time $hold-time l ralt)
+  l (tap-hold $tap-time $hold-time l 
+  (multi ralt (layer-while-held alt_layer))
+  )
   ; (tap-hold $tap-time $hold-time ; rmet)
+
+  ;; Shift: Backspace on tap, Shift on hold
+  lsft-bspc (tap-hold-release $tap-time $hold-time bspc lsft)
+  rsft-bspc (tap-hold-release $tap-time $hold-time bspc rsft)
 )
 
 (deflayer base
-  @escctrl @alt spc
-  @a @s @d @f @j @k @l @;
+  @escctrl @alt @alt spc
+  @a @s @d @f @g 
+  _  @j @k @l @;
+  @lsft-bspc @rsft-bspc
 )
 
 (deflayer alt_layer
-  _ _ esc
-  @a @s @d @f @j @k @l @;
+  _ _ _ esc
+  @a @s @d @f @g
+  _  @j @k @l @;
+  _ _
 )
 
 (deflayer ctrl
-  _ _ _
-  @a @s @d @f @j @k @l @clear-terminal
+  _ _ _ _
+  @a @s @d @f _
+  _  @j @k @l @clear-terminal
+  _ _
+)
+
+(deflayer arrow
+  _ _ _ _
+  _ _ _ _ _
+  left down up right @clear-terminal
+  _ _
 )

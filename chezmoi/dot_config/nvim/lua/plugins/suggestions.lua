@@ -9,7 +9,7 @@ return {
     opts = {
       keymap = {
 
-      ["<C-y>"] = { "accept" }, -- keep as backup
+      ["<C-j>"] = { "accept" }, -- keep as backup
       },
 
       appearance = {

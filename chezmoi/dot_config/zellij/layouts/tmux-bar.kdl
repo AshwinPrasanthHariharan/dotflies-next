@@ -1,0 +1,18 @@
+layout {
+    default_tab_template {
+        pane size=1 borderless=true {
+            plugin location="https://github.com" {
+                format_left  "#[fg=#e0af68,bold]  {session} #[fg=#565f89]│ {tabs}"
+                format_right "{mode}"
+                format_space ""
+
+                mode_locked  ""
+                mode_tmux    "#[fg=#1a1b26,bg=#7aa2f7,bold] PREFIX "
+
+                tab_normal   "#[fg=#c0caf5] {index}:{name} "
+                tab_active   "#[fg=#7aa2f7,bold] • #[fg=#7aa2f7,bold,underscore]{index}:{name} "
+            }
+        }
+        children
+    }
+}

@@ -1,0 +1,118 @@
+layout {
+    default_tab_template {
+        // TOP STATUS BAR
+        pane size=1 borderless=true {
+            plugin location="https://github.com/dj95/zjstatus/releases/latest/download/zjstatus.wasm" {
+                 color_fg "#424B63"
+                 color_ffg ""
+                 color_bg "#24273A"
+
+                // Nord theme
+                // color_black "#3B4252"
+                // color_red "#BF616A"
+                // color_green "#A3BE8C"
+                // color_yellow "#EBCB8B"
+                // color_blue "#81A1C1"
+                // color_magenta "#B48EAD"
+                // color_cyan "#88C0D0"
+                // color_white "#E5E9F0"
+                // color_orange "#D08770"
+                //
+
+                color_black   "#45475A"
+                color_red     "#F38BA8"
+                color_green   "#A6E3A1"
+                color_yellow  "#F9E2AF"
+                color_blue    "#89B4FA"
+                color_magenta "#CBA6F7"
+                color_cyan    "#94E2D5"
+                color_white   "#CDD6F4"
+                color_orange  "#FAB387"
+                color_lavender "#B4BEFE"
+                // Layout
+                format_left   "#[fg=$fg]{mode}"
+                format_center "{tabs}"
+                format_right  "#[bg=$bg,fg=$blue]#[bg=$blue,fg=$bg] #[bg=$fg,fg=$blue] {session}" 
+                format_space  "#[bg=$bg]"
+                format_hide_on_overlength "true"
+                format_precedence "clr"
+
+                // Border
+                border_enabled  "false"
+                border_char     "─"
+                border_format   "#[fg=#6C7086]{char}"
+                border_position "top"
+
+                hide_frame_for_single_pane "true"
+
+                // // Mode indicators
+                // mode_normal        "#[bg=$green,fg=$bg,bold] NORMAL#[bg=$bg,fg=$green] "
+                // mode_locked        "#[bg=$red,fg=$bg,bold] LOCKED #[bg=$bg,fg=$red]"
+                // mode_resize        "#[bg=$blue,fg=$bg,bold] RESIZE#[bg=$bg,fg=$blue]"
+                // mode_pane          "#[bg=$blue,fg=$bg,bold] PANE#[bg=$bg,fg=$blue]"
+                // mode_tab           "#[bg=$yellow,fg=$bg,bold] TAB#[bg=$bg,fg=$yellow]"
+                // mode_scroll        "#[bg=$blue,fg=$bg,bold] SCROLL#[bg=$bg,fg=$blue]"
+                // mode_enter_search  "#[bg=$orange,fg=$bg,bold] ENT-SEARCH#[bg=$bg,fg=$orange]"
+                // mode_search        "#[bg=$orange,fg=$bg,bold] SEARCHARCH#[bg=$bg,fg=$orange]"
+                // mode_rename_tab    "#[bg=$yellow,fg=$bg,bold] RENAME-TAB#[bg=$bg,fg=$yellow]"
+                // mode_rename_pane   "#[bg=$blue,fg=$bg,bold] RENAME-PANE#[bg=$bg,fg=$blue]"
+                // mode_session       "#[bg=$blue,fg=$bg,bold] SESSION#[bg=$bg,fg=$blue]"
+                // mode_move          "#[bg=$blue,fg=$bg,bold] MOVE#[bg=$bg,fg=$blue]"
+                // mode_prompt        "#[bg=$blue,fg=$bg,bold] PROMPT#[bg=$bg,fg=$blue]"
+                // mode_tmux          "#[bg=$magenta,fg=$bg,bold] TMUX#[bg=$bg,fg=$magenta]"
+                //
+
+                mode_normal        "#[bg=$green,fg=$bg,bold] 󰘳 #[bg=$bg,fg=$green]"
+                mode_locked        "#[bg=$red,fg=$bg,bold]  #[bg=$bg,fg=$red]"
+                mode_resize        "#[bg=$blue,fg=$bg,bold] 󰆧 #[bg=$bg,fg=$blue]"
+                mode_pane          "#[bg=$blue,fg=$bg,bold] 󰖲 #[bg=$bg,fg=$blue]"
+                mode_tab           "#[bg=$yellow,fg=$bg,bold] 󰓩 #[bg=$bg,fg=$yellow]"
+                mode_scroll        "#[bg=$blue,fg=$bg,bold] 󰍽 #[bg=$bg,fg=$blue]"
+                mode_enter_search  "#[bg=$orange,fg=$bg,bold]  #[bg=$bg,fg=$orange]"
+                mode_search        "#[bg=$orange,fg=$bg,bold] 󰍉 #[bg=$bg,fg=$orange]"
+                mode_rename_tab    "#[bg=$yellow,fg=$bg,bold] 󰓹 #[bg=$bg,fg=$yellow]"
+                mode_rename_pane   "#[bg=$blue,fg=$bg,bold] 󰆍 #[bg=$bg,fg=$blue]" 
+                mode_session       "#[bg=$blue,fg=$bg,bold] 󰆼 #[bg=$bg,fg=$blue]"
+                mode_move          "#[bg=$blue,fg=$bg,bold] 󰁔 #[bg=$bg,fg=$blue]"
+                mode_prompt        "#[bg=$blue,fg=$bg,bold] 󰘥 #[bg=$bg,fg=$blue]"
+                mode_tmux          "#[bg=$magenta,fg=$bg,bold]  #[bg=$bg,fg=$magenta]"
+                
+                // Active tab
+                tab_active "#[bg=$bg,fg=$green]#[bg=$green,fg=$bg,bold]{index} #[bg=$fg,fg=$green] {name}{floating_indicator}#[bg=$bg,fg=$fg,bold]"
+
+                tab_active_fullscreen "#[bg=$bg,fg=$green]#[bg=$green,fg=$bg,bold]{index} #[bg=$fg,fg=$green] {name}{fullscreen_indicator}#[bg=$bg,fg=$fg,bold]"
+
+                tab_active_sync "#[bg=$bg,fg=$green]#[bg=$green,fg=$bg,bold] {index}#[bg=$fg,fg=$green] {name}{sync_indicator}#[bg=$bg,fg=$fg,bold]"
+
+                // Tab separator
+                tab_separator "#[bg=$bg,fg=$fg] "
+
+                // INACTIVE TABS — MUTED YELLOW
+                tab_normal "#[bg=$bg,fg=$yellow]#[bg=$yellow,fg=$bg,bold]{index} #[bg=$fg,fg=$yellow] {name}{floating_indicator}#[bg=$bg,fg=$fg]"
+
+                tab_normal_fullscreen "#[bg=$bg,fg=$yellow]#[bg=$yellow,fg=$bg,bold]{index} #[bg=$fg,fg=$yellow] {name}{fullscreen_indicator}#[bg=$bg,fg=$fg]"
+
+                tab_normal_sync "#[bg=$bg,fg=$yellow]#[bg=$yellow,fg=$bg,bold]{index} #[bg=$fg,fg=$yellow] {name}{sync_indicator}#[bg=$bg,fg=$fg]"
+
+                // Indicators
+                tab_sync_indicator       "  "
+                tab_fullscreen_indicator " 󰊓"
+                tab_floating_indicator   " 󰹙 "
+
+                // Git branch
+                command_git_branch_command     "git rev-parse --abbrev-ref HEAD"
+                command_git_branch_format      "#[fg=$blue] {stdout} "
+                command_git_branch_interval    "10"
+                command_git_branch_rendermode  "static"
+
+                // Date and time
+                datetime          "#[fg=$fg] {format} "
+                datetime_format   "%Y-%m-%d %H:%M"
+                datetime_timezone "Asia/Kolkata"
+            }
+        }
+
+        // APPLICATION PANES BELOW
+        children
+    }
+}

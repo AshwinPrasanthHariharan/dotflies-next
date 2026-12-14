@@ -43,9 +43,9 @@ done
 #=======================================
 # ENVIRONMENT
 #=======================================
-export TERM=xterm
 export TERMINFO="$HOME/.pixi/envs/default/share/terminfo"
-
+export TERMINAL="pawclient"
+export TERM="xterm"
 #=======================================
 # EDITOR
 #=======================================
@@ -63,4 +63,8 @@ path+=(
     "/usr/bin"
 )
 
-
+#========================================
+# FZF 
+#========================================
+source /usr/share/fzf/key-bindings.zsh
+source /usr/share/fzf/completion.zsh
