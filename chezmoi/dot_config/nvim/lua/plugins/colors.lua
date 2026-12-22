@@ -7,6 +7,9 @@ return {
     opts = {
       flavour = "mocha",
       transparent_background = true,
+      float = {
+        transparent = true,
+      },
       color_overrides = {
         mocha = {
           -- Makes NeoTree, Snacks, Lualine Normal, and UI accents mauve automatically
@@ -18,7 +21,6 @@ return {
         cmp = true,
         gitsigns = true,
         neotree = true,
-        telescope = true,
         treesitter = true,
         notify = true,
         snacks = {

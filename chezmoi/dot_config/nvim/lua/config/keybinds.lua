@@ -2,20 +2,11 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
 local map = vim.keymap
--- Explorer shortcut
-map.set("n", "<leader>cd", vim.cmd.Ex)
 
 -- Toggle relative number
 map.set("n", "<leader>rn", ":set relativenumber!<CR>", {
   desc = "Toggle relative line numbers",
 })
-
--- Neo-tree toggle
-map.set(
-  "n",
-  "<leader>e",
-  "<cmd>Neotree filesystem reveal toggle left<CR>"
-)
 
 -- Dismiss notifications
 map.set("n", "<leader>ud", "<cmd>NoiceDismiss<CR>", {

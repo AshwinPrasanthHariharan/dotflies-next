@@ -17,11 +17,22 @@ return {
   },
 
   {
-      import ="plugins.snacks.terminal",
+    import = "plugins.snacks.terminal",
   },
 
-  -- We'll add this later:
   {
     import = "plugins.snacks.picker",
+  },
+
+  {
+    import = "plugins.snacks.explorer",
+  },
+
+  {
+    import = "plugins.snacks.scroll",
+  },
+
+  {
+    import = "plugins.snacks.indent",
   },
 }

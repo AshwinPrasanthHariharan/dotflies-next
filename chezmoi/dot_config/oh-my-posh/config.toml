@@ -17,6 +17,18 @@ streaming = 5
   newline = true
 
   # ----------------------------------
+  # SSH (Toggle: ZSSH=1 / 0)
+  # ----------------------------------
+
+  [[blocks.segments]]
+    type = 'session'
+    style = 'plain'
+    foreground = 'green'
+    background = 'transparent'
+
+    template = '{{ if eq .Env.ZSSH "1" }} {{ .HostName }} <#6c6c6c>|</> {{ end }}'
+
+  # ----------------------------------
   # PATH
   # Always enabled
   # ----------------------------------
@@ -43,7 +55,7 @@ streaming = 5
     background = 'transparent'
     foreground = 'green'
 
-    template = '{{ if eq .Env.ZGIT "1" }}<#A277FF> {{ .HEAD }}</>{{ if gt .Ahead 0 }} <blue>⇡{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }} <red>⇣{{ .Behind }}</>{{ end }}{{ if .Staging.Changed }} <green>±{{ add .Staging.Added .Staging.Modified .Staging.Deleted .Staging.Unmerged }}</>{{ end }}{{ if .Working.Changed }} <yellow>✗{{ end }}{{ end }}'
+    template = '{{ if eq .Env.ZGIT "1" }} <#6c6c6c>|</> <#A277FF>{{ .HEAD }}</>{{ if gt .Ahead 0 }} <blue>⇡{{ .Ahead }}</>{{ end }}{{ if gt .Behind 0 }} <red>⇣{{ .Behind }}</>{{ end }}{{ if .Staging.Changed }} <green>±{{ add .Staging.Added .Staging.Modified .Staging.Deleted .Staging.Unmerged }}</>{{ end }}{{ if .Working.Changed }} <yellow>✗{{ end }}{{ end }}'
 
     [blocks.segments.options]
       branch_icon = ''
@@ -69,7 +81,7 @@ streaming = 5
     style = 'plain'
     foreground = 'green'
     background = 'transparent'
-    template = '{{ if and (eq .Env.ZPY "1") (or .Env.PIXI_PROJECT_NAME .Env.PIXI_ENVIRONMENT_NAME) }}⚡ {{ .Env.PIXI_PROJECT_NAME }}:{{ .Env.PIXI_ENVIRONMENT_NAME }}{{ end }}'
+    template = '{{ if and (eq .Env.ZPY "1") (or .Env.PIXI_PROJECT_NAME .Env.PIXI_ENVIRONMENT_NAME) }}󰏗 {{ .Env.PIXI_PROJECT_NAME }}:{{ .Env.PIXI_ENVIRONMENT_NAME }}{{ end }}'
  
     [blocks.segments.cache]
          duration = '24h'
@@ -87,7 +99,7 @@ streaming = 5
     foreground = 'green'
     background = 'transparent'
 
-    template = '{{ if and (eq .Env.ZPY "1") (not (or .Env.PIXI_PROJECT_NAME .Env.PIXI_ENVIRONMENT_NAME)) }}🐍 {{ .Full }}{{ end }}'
+    template = '{{ if and (eq .Env.ZPY "1") (not (or .Env.PIXI_PROJECT_NAME .Env.PIXI_ENVIRONMENT_NAME)) }} {{ .Full }}{{ end }}'
 
 
   # ----------------------------------
@@ -101,29 +113,10 @@ streaming = 5
     foreground = 'yellow'
     background = 'transparent'
 
-    template = '{{ if eq .Env.ZTIMER "1" }}{{ .FormattedMs }}{{ end }}'
+    template = '{{ if eq .Env.ZTIMER "1" }}{{ if and (eq .Env.ZPY "1") (or .Env.PIXI_PROJECT_NAME .Env.PIXI_ENVIRONMENT_NAME .Env.VIRTUAL_ENV .Env.CONDA_PREFIX) }} <#6c6c6c>|</> {{ end }}{{ .FormattedMs }}{{ end }}'
 
     [blocks.segments.options]
       threshold = 5000
-
-
-# =================================
-# SSH
-# Toggle: ZSSH=1 / 0
-# =================================
-
-[[blocks]]
-  type = 'prompt'
-  alignment = 'left'
-  newline = false
-
-  [[blocks.segments]]
-    type = 'session'
-    style = 'plain'
-    foreground = 'blue'
-    background = 'transparent'
-
-    template = '{{ if and (eq .Env.ZSSH "1") .SSHSession }}{{ .UserName }}@{{ .HostName }}{{ end }}'
 
 
 # =================================
@@ -141,7 +134,7 @@ streaming = 5
     style = 'plain'
     foreground_templates = [
       "{{if gt .Code 0}}red{{end}}",
-      "{{if eq .Code 0}}green{{end}}",
+      "{{if eq .Code 0}}magenta{{end}}",
     ]
     background = 'transparent'
     template = '❯'
@@ -154,7 +147,7 @@ streaming = 5
 [transient_prompt]
   foreground_templates = [
     "{{if gt .Code 0}}red{{end}}",
-    "{{if eq .Code 0}}green{{end}}",
+    "{{if eq .Code 0}}magenta{{end}}",
   ]
   background = 'transparent'
 
