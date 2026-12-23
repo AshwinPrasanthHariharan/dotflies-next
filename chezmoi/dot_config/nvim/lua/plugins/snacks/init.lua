@@ -35,4 +35,7 @@ return {
   {
     import = "plugins.snacks.indent",
   },
+  { 
+    import = "plugins.snacks.image"
+  }
 }

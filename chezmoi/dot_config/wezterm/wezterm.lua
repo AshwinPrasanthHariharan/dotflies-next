@@ -41,7 +41,6 @@ config.window_close_confirmation = "NeverPrompt"
 config.use_fancy_tab_bar = false
 
 config.default_prog = { 'zsh', '-l' }
-config.color_scheme = "Noctalia"
 -- 1. Boost text weight and contrast to match Ghostty
 config.freetype_load_target = "HorizontalLcd"
 config.freetype_render_target = "HorizontalLcd"

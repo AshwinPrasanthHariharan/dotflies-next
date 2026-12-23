@@ -1,8 +1,8 @@
-#:schema https://raw.githubusercontent.com/noctalia-dev/umbriel/main/schema.json
-[output.eDP-1]
-enabled = true
-position = [0, 0]
+[output."Lenovo Group Limited 0x403D Unknown"]
+mode = "1920x1200@60"
 scale = 1.2
+position = [0,0]
+workspace_axis = "vertical"
+enabled = true
 direct_scanout = true
 min_workspaces = 3
-workspace_axis = "vertical"

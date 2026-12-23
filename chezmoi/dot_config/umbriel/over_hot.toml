@@ -4,9 +4,14 @@ scroll_factor_horizontal = 1.0                  # Overview gesture/wheel multipl
 scroll_factor_vertical = 1.0                    # Overview gesture/wheel multiplier, up and down, 0.1-10.0
 # Pinned windows stay hidden until overview closes; visible scratchpads are dismissed.
 # background_blur = true                        # Blur the wallpaper behind overview rows
-workspace_wallpaper = true                    # Mirror wallpapers inside workspace previews
+workspace_wallpaper = false                    # Mirror wallpapers inside workspace previews
 shortcuts = true                              # Show keyboard shortcut badges on windows
-# shortcut_keys = "1234567890"                  # Badge keys in preference order
+shortcut_keys = "1234567890"                  # Badge keys in preference order
+
+[colors.overview]
+background_tint = "#1e1e2e00"
+badge = "#cba6f7FF"
+workspace_background = "#1e1e2e00"
 
 [hot_corners.top_left]
 enabled = true                                  # Open the overview after resting here

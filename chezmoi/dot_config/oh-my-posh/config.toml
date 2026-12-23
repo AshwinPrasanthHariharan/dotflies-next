@@ -5,7 +5,7 @@ async = true
 version = 4
 console_title_template = '{{ .Shell }} in {{ .Folder }}'
 final_space = true
-enable_cursor_positioning = true
+enable_cursor_positioning = false
 streaming = 5
 # =================================
 # LEFT PROMPT

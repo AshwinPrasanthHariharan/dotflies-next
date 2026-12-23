@@ -18,7 +18,7 @@ return {
         -- FIXED: offsets is now safely nested inside the options table
         offsets = {
           {
-            filetype = "neo-tree",
+            filetype = "snacks_explorer",
             text = "File Explorer",
             text_align = "center",
             separator = true,

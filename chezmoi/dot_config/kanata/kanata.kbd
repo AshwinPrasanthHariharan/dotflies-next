@@ -27,7 +27,7 @@
   )
 
   ;; Caps: Escape on tap, Ctrl layer on hold
-  escctrl (tap-hold 100 100 esc
+  escctrl (tap-hold 200 200 esc
     (multi lctl (layer-while-held ctrl))
   )
 

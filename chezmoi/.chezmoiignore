@@ -1,0 +1,5 @@
+# Ignore wallpaper-generated Noctalia theme outputs.
+.config/**/themes/noctalia*
+.config/**/themes/Noctalia*
+.config/wezterm/colors/noctalia*
+.config/wezterm/colors/Noctalia*

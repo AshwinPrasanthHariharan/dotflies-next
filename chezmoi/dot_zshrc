@@ -7,12 +7,28 @@ fpath=(/usr/share/zsh/functions/**/*(N-/) $fpath)
 autoload -Uz compinit
 compinit
 
+# Promt stuff
+# eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/config.toml)" 
+
+source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
+# Enable prompt features by default; explicit environment settings still win.
+if [[ -z ${ZSSH+x} ]]; then
+  if [[ -n $SSH_CONNECTION || -n $SSH_CLIENT || -n $SSH_TTY ]]; then
+    export ZSSH=1
+  else
+    export ZSSH=0
+  fi
+fi
+
 #=======================================
 # PLUGIN MANAGER
 #=======================================
-eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/config.toml)" 
-
-# Generate cache if missing (or after updating oh-my-posh / your theme)
 
 if command -v sheldon >/dev/null 2>&1; then
     eval "$(sheldon source)"
@@ -74,3 +90,4 @@ path+=(
 source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh
 export PATH=~/.npm-global/bin:$PATH
+
