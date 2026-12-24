@@ -1,25 +1,25 @@
 
 return {
--- {
---   "pxwg/math-conceal.nvim",
---   event = "VeryLazy",
---   main = "math-conceal",
---   version = "*",
---   build = function(plugin)
---     require("math-conceal.install").install({ root = plugin.dir, wait = true })
---   end,
---   opts = {
---     conceal = {},
---     ft = { "plaintex", "tex", "context", "bibtex", "markdown", "typst" },
---     opt = {
---       conceallevel = 2,
---       concealcursor = "n",
---     },
---     image = {
---       enabled = true,
---     },
---   },
--- },
+{
+  "pxwg/math-conceal.nvim",
+  event = "VeryLazy",
+  main = "math-conceal",
+  version = "*",
+  build = function(plugin)
+    require("math-conceal.install").install({ root = plugin.dir, wait = true })
+  end,
+  opts = {
+    conceal = {},
+    ft = { "plaintex", "tex", "context", "bibtex", "markdown", "typst" },
+    opt = {
+      conceallevel = 2,
+      concealcursor = "n",
+    },
+    image = {
+      enabled = true,
+    },
+  },
+},
   -- Markdown table formatter
   {
     "timantipov/md-table-tidy.nvim",

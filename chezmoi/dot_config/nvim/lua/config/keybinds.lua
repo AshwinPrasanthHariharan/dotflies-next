@@ -16,9 +16,17 @@ map.set("n", "<leader>ud", "<cmd>NoiceDismiss<CR>", {
 map.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 map.set({ "n", "v" }, "<leader>p", '"+p', { desc = "Paste from system clipboard" })
 
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+map.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
-vim.keymap.set("n", "<leader>gc", "gcc", {
+map.set("n", "<leader>gc", "gcc", {
     remap = true,
     desc = "Comment current line",
 })
+
+-- Open current file at exact line/column in GUI Emacs
+map.set("n", "<leader>ge", function()
+  local file = vim.fn.expand("%:p")
+  local line = vim.fn.line(".")
+  local col = vim.fn.col(".")
+  vim.fn.jobstart({ "emacs", string.format("+%d:%d", line, col), file }, { detach = true })
+end, { desc = "Open file in GUI Emacs" })

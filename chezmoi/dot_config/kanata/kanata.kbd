@@ -54,7 +54,7 @@
   (multi ralt (layer-while-held alt_layer))
   )
   ; (tap-hold $tap-time $hold-time ; rmet)
-
+  uesc (unmod esc)
   ;; Shift: Backspace on tap, Shift on hold
   lsft-bspc (tap-hold-release $tap-time $hold-time bspc lsft)
   rsft-bspc (tap-hold-release $tap-time $hold-time bspc rsft)
@@ -68,7 +68,7 @@
 )
 
 (deflayer alt_layer
-  _ _ _ esc
+  _ _ _ @uesc
   @a @s @d @f @g
   _  @j @k @l @;
   _ _

@@ -1,5 +1,5 @@
 [include.optional]
-files = [ "over_hot.toml", "noctalia.toml"]    
+files = ["noctalia.toml","over_hot.toml",]    
 [include]
 files = ["keybinds.toml","general.toml" , "outputs.toml", "animations.toml","rules.toml","appearance.toml", "layouts.toml","inputs.toml"]
 # example: ["~/.config/umbriel/noctalia.toml"]
