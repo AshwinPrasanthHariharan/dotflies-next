@@ -44,7 +44,9 @@ mkagent() {
     ssh-add "$HOME/.ssh/id_ed25519"
 }
 
-git-to-ssh() { local git_bin local current_url local temp
+git-to-ssh() { local git_bin 
+    local current_url 
+    local temp
     local domain
     local path
     local new_url
@@ -98,11 +100,11 @@ ff() {
     while true; do
         case "$1" in
             -l)
-                conf="$HOME/dotfiles/fastfetch/config-long.jsonc"
+                conf="$HOME/.config/fastfetch/config-long.jsonc"
                 shift
                 ;;
             -s)
-                conf="$HOME/dotfiles/fastfetch/config-short.jsonc"
+                conf="$HOME/.config/fastfetch/config-short.jsonc"
                 shift
                 ;;
             --)
@@ -111,7 +113,7 @@ ff() {
                 ;;
         esac
     done
-
+    clear
     fastfetch --config "$conf" "$@" \
         --logo "$HOME/dotfiles/assets/logo/orbit.png"
 }

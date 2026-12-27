@@ -3,3 +3,4 @@
 .config/**/themes/Noctalia*
 .config/wezterm/colors/noctalia*
 .config/wezterm/colors/Noctalia*
+*.bak

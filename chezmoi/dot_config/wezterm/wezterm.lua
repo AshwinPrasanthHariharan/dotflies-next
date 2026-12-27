@@ -52,4 +52,5 @@ config.foreground_text_hsb = {
 
 -- 2. Keep dark backgrounds rich even with transparency
 config.text_background_opacity = 1.0
+config.color_scheme = "Noctalia"
 return config
