@@ -46,8 +46,7 @@
         {
             "type": "sound",
             "key": "│ ├󰓃 SOUND",
-            "keyColor": "green",
-            "format": "{width}x{height} @ {refresh-rate}Hz"
+            "keyColor": "green"
         },
         {
             "type": "memory",
@@ -70,7 +69,7 @@
         },
         {
             "type": "disk",
-            "key": "│ └ DISK",
+            "key": "│ └ DISK",  
             "keyColor": "green",
             "format": "{mountpoint} {size-used}/{size-total} ({size-percentage})"
         },
@@ -112,9 +111,10 @@
         {
             "type": "terminalfont",
             "key": "│ ├󰛖 TERMINAL FONT",
-            "keyColor": "magenta"
-        },
-        {
+            "keyColor": "magenta",
+            "format": "{name:13} ({size}pt)"
+
+        },          {
             "type": "shell",
             "key": "│ └ SHELL",
             "keyColor": "magenta"
