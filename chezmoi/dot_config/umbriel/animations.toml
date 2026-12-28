@@ -1,15 +1,17 @@
-#:schema https://raw.githubusercontent.com/noctalia-dev/umbriel/main/schema.json
+#:schema ./umbriel-schema.json
+#:tombi schema.strict = false
+
 [animation]
 enabled = true                                  # Master animation switch
 duration_ms = 250                               # Shared duration, 1-10000 ms
-curve = "easeout"                               # Built-in or registered bezier/spring curve name
-# A spring curve such as "spring:1,1000" (damping, stiffness) sets its own length from its physics and
+curve = "easeout"                               # Built-in or registered bezier/faster curve name
+# A faster curve such as "spring:1,1000" (damping, stiffness) sets its own length from its physics and
 # ignores duration_ms: raise stiffness for a faster settle, lower damping below 1 for overshoot.
 
 # Window opening animation
 [animation.windows_in]
 enabled = true
-curve = "spring:1,1900"                         # 278 ms critically damped settle
+curve = "faster:1,1900"                         # 278 ms critically damped settle
 style = "popin"                                 # popin, zoom, slide, fade, or none
 scale = 0.85                                    # Popin start scale, 0.1-1.0
 # shader = "shaders/reveal.glsl"      # Replaces the built-in opening style
@@ -17,7 +19,7 @@ scale = 0.85                                    # Popin start scale, 0.1-1.0
 # Window closing animation
 [animation.windows_out]
 enabled = true
-curve = "spring:1,900"                          # 403 ms critically damped settle
+curve = "faster:1,900"                          # 403 ms critically damped settle
 style = "fade"                                  # fade, slide, popin, or zoom
 scale = 0.8                                     # Popin end scale, 0.1-1.0
 # shader = "shaders/reveal.glsl"
@@ -26,26 +28,26 @@ scale = 0.8                                     # Popin end scale, 0.1-1.0
 # scratchpad resizing
 [animation.windows_move]
 enabled = true
-curve = "spring:1,4400"                         # 183 ms critically damped settle
+curve = "faster:1,4400"                         # 183 ms critically damped settle
 # shader = "shaders/squash.glsl"      # Subtle compression and settle during move/resize
 
 # Workspace switching
 [animation.workspaces]
 enabled = true
-curve = "spring:1,800"                          # 428 ms critically damped settle
+curve = "faster:1,800"                          # 428 ms critically damped settle
 
 # Entering and leaving overview
 [animation.overview]
 enabled = true
-curve = "spring:1,800"                          # 428 ms critically damped settle
+curve = "faster:1,800"                          # 428 ms critically damped settle
 # Filmstrip movement from wheel, keyboard, and touchpad navigation
-workspace_curve = "spring:1,1000"
+workspace_curve = "faster:1,1000"
 
 # Scratchpad show, hide, and backdrop
 # Focus border color
 [animation.border]
 enabled = true
-curve = "spring:1,600"                          # 494 ms critically damped settle
+curve = "faster:1,600"                          # 494 ms critically damped settle
 
 # Unfocused window opacity
 [animation.dim_unfocused]
@@ -67,5 +69,5 @@ curve = "easeout"
 # myBezier = [0.05, 0.9, 0.1, 1.0]
 
 [animation.springs]
-# myBounce = { damping = 0.5, stiffness = 200 }
+myBounce = { damping = 0.5, stiffness = 200 }
 

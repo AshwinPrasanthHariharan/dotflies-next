@@ -1,3 +1,6 @@
+#:schema ./umbriel-schema.json
+#:tombi schema.strict = false
+
 [include.optional]
 files = ["noctalia.toml","over_hot.toml",]    
 [include]

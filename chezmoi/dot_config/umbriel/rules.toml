@@ -1,4 +1,5 @@
-#:schema https://raw.githubusercontent.com/noctalia-dev/umbriel/main/schema.json
+#:schema ./umbriel-schema.json
+#:tombi schema.strict = false
 
 [[window_rule]]
 blur = true

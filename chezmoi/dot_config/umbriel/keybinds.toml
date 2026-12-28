@@ -1,3 +1,6 @@
+#:schema ./umbriel-schema.json
+#:tombi schema.strict = false
+
 [keybinds]
 
 #=================================

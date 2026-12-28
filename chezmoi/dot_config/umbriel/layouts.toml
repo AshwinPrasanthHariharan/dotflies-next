@@ -1,3 +1,5 @@
+#:schema ./umbriel-schema.json
+#:tombi schema.strict = false
 
 [layout]
 mode = "scrolling"                              # scrolling, dwindle, or master
