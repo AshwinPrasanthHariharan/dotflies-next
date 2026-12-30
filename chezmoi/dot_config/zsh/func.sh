@@ -1,6 +1,5 @@
-#=======================================
 # PATHS
-#=======================================
+
 path+=(
     "$HOME/.pixi/bin"
     "/usr/bin"
@@ -8,19 +7,19 @@ path+=(
     "$HOME/.cargo/bin"
 )
 
-#=======================================
 # FUNCTIONS
-#=======================================
 
-# --------------------------------------
-# Pixi shell helpers
-# --------------------------------------
-pxa() {
-    export _OLD_PIXI_PATH="$PATH"
-    eval "$(pixi shell-hook)"
-    echo "$XDG_DATA_DIRS"
+# Clear with no scrollback
+clear() {
+  printf '\033[2J\033[3J\033[H'
 }
 
+# Pixi shell helpers
+pxa() {
+  export _OLD_PIXI_PATH="$PATH"
+  eval "$(pixi shell-hook)"
+  echo "$XDG_DATA_DIRS"
+}
 pxd() {
     if [[ -n "$_OLD_PIXI_PATH" ]]; then
         export PATH="$_OLD_PIXI_PATH"
@@ -32,9 +31,9 @@ pxd() {
     unset PIXI_ENVIRONMENT_NAME PIXI_PROJECT_NAME CONDA_PREFIX
     hash -r
 }
-# --------------------------------------
+
+
 # General utilities
-# --------------------------------------
 mkcd() {
     mkdir -p "$1" && cd "$1"
 }
@@ -87,9 +86,8 @@ git-to-ssh() { local git_bin
         return 1
     fi
 }
-# -----------------------------------------------------
+
 # COOL-FASTFETCH FOR LARPING orginal is not disturbed
-# ------------------------------------------------------
 ff() {
     local conf="$HOME/dotfiles/fastfetch/config-short.jsonc"
     local args
@@ -114,15 +112,12 @@ ff() {
         esac
     done
     clear
-    fastfetch --config "$conf" "$@" \
-        --logo "$HOME/dotfiles/assets/logo/orbit.png"
+    fastfetch --config "$conf" "$@" 
 }
 
 
-# --------------------------------------
 # Prompt flag setters (NEED ADD A SIMPLE 
 # SLECTION MENU INSTEAD OF TOGGLING FEATURES BY HAND)
-# --------------------------------------
 zu() {
     export ZSSH=1
 }
@@ -146,37 +141,3 @@ ton() {
 toff() {
     export ZTIMER=0
 }
-
-#---------------------------------------
-# herdr-helpers (NEED TO STUDY AND IMPLEMENT)
-#---------------------------------------
-# hss() {
-#     local session
-#
-#     session=$(
-#         {
-#             herdr session list 2>/dev/null
-#             echo "__CREATE_NEW__"
-#         } | fzf \
-#             --prompt="Herdr> " \
-#             --header="Select an existing session or create a new one" \
-#             --query="" \
-#             --print-query
-#     )
-#
-#     [[ -z "$session" ]] && return
-#
-#     session="${session%%$'\n'*}"
-#
-#     if [[ "$session" == "__CREATE_NEW__" ]]; then
-#         read "session?New session name: "
-#     fi
-#
-#     [[ -n "$session" ]] && herdr --session "$session"
-# }
-#
-
-
-
-
-

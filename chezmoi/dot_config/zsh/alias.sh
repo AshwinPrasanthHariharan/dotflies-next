@@ -1,9 +1,8 @@
-# =========================================================================
+
 # ALIASES
-# =========================================================================
+
 alias src="source"
 alias cat="bat"
-alias wr="pkill waybar > /dev/null 2>&1 || true; waybar -c $HOME/dotfiles/waybar/config.jsonc -s $HOME/dotfiles/waybar/style.css > /dev/null 2>&1 & disown"
 alias zz="source ~/.zshrc && clear" 
 alias nglook="nwg-look"
 alias zcode='code $(zoxide query)'
@@ -16,9 +15,12 @@ alias tree="eza --tree --colour=always --icons=always"
 
 alias clr="clear"
 alias c="clear"
-alias code.="code ."
 
-# Quick git shortcuts via "gir"
+#for quick edits
+alias code.="code ."
+alias v="nvim"
+
+# Quick git shortcuts 
 alias g="git"
 alias gst="git status -sb"
 alias ga="git add"

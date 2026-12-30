@@ -5,7 +5,7 @@ async = true
 version = 4
 console_title_template = '{{ .Shell }} in {{ .Folder }}'
 final_space = true
-enable_cursor_positioning = false
+enable_cursor_positioning = true
 streaming = 5
 # =================================
 # LEFT PROMPT
@@ -156,7 +156,7 @@ streaming = 5
   [[transient_prompt.segments]]
     type = 'text'
     background = 'transparent'
-    newline = true
+    newline = false
     template = ' '
 
 

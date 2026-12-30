@@ -1,6 +1,53 @@
+# vim : ft=gitignore
 # Ignore wallpaper-generated Noctalia theme outputs.
 .config/**/themes/noctalia*
 .config/**/themes/Noctalia*
 .config/wezterm/colors/noctalia*
 .config/wezterm/colors/Noctalia*
 *.bak
+# OS and file manager
+.DS_Store
+Thumbs.db
+.Trash-*
+.directory
+
+# Editor temporary files
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.orig
+*.rej
+*-lock.json
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Cache and generated files
+.cache/
+**/__pycache__/
+*.py[cod]
+tmux/plugins/**
+# Build artifacts
+build/
+dist/
+out/
+*.o
+*.a
+*.so
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Local machine-specific files
+.DS_Store?

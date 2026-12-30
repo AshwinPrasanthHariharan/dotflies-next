@@ -1,6 +1,4 @@
-#:schema ./umbriel-schema.json
-#:tombi schema.strict = false
-
+#:schema https://raw.githubusercontent.com/noctalia-dev/umbriel/main/schema.json
 [general]
 mod_key = "Super"
 xwayland = true

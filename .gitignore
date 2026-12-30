@@ -12,7 +12,7 @@ Thumbs.db
 *.tmp
 *.orig
 *.rej
-
+*-lock.json
 # Logs
 *.log
 npm-debug.log*
@@ -22,7 +22,7 @@ yarn-debug.log*
 .cache/
 **/__pycache__/
 *.py[cod]
-
+tmux/plugins/**
 # Build artifacts
 build/
 dist/

@@ -1,5 +1,4 @@
-#:schema ./umbriel-schema.json
-#:tombi schema.strict = false
+
 
 [input]
 middle_click_paste = true                       # Primary-selection paste; applies on reload

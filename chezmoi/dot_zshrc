@@ -1,23 +1,14 @@
-# =======================================
 # COMPLETION SYSTEM
-# =======================================
-
-# Include all Zsh function directories recursively
-fpath=(/usr/share/zsh/functions/**/*(N-/) $fpath)
 autoload -Uz compinit
 compinit
 
-# Promt stuff
-# eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/config.toml)" 
+# PROMPT
+# source "$HOME/.config/zsh/prompts/powerlevel10k.zsh"
+source "$HOME/.config/zsh/prompts/oh-my-posh.zsh"
+# source "$HOME/.config/zsh/prompts/custom.zsh"
 
-source /usr/share/zsh-theme-powerlevel10k/powerlevel10k.zsh-theme
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# Enable prompt features by default; explicit environment settings still win.
+# Enable prompt features by default;
 if [[ -z ${ZSSH+x} ]]; then
   if [[ -n $SSH_CONNECTION || -n $SSH_CLIENT || -n $SSH_TTY ]]; then
     export ZSSH=1
@@ -26,23 +17,16 @@ if [[ -z ${ZSSH+x} ]]; then
   fi
 fi
 
-#=======================================
 # PLUGIN MANAGER
-#=======================================
-
 if command -v sheldon >/dev/null 2>&1; then
-    eval "$(sheldon source)"
+  eval "$(sheldon source)"
 fi
 
-eval "$(zoxide init zsh --cmd cd)"
- 
-
-# Zsh configuration
-
-#=======================================
-# INIT
-#=======================================
+# zoxide
 eval "$(zoxide init zsh)"
+eval "$(zoxide init zsh --cmd cd)"
+
+# INIT
 setopt interactivecomments
 config="$HOME/.config/zsh/"
 src=(
@@ -62,32 +46,27 @@ for file in "${src[@]}"; do
     src_if_exists "$file"
 done 
 
-#=======================================
+
 # ENVIRONMENT
-#=======================================
 export TERMINFO="$HOME/.pixi/envs/default/share/terminfo"
-export TERM="xterm"
-#=======================================
+
 # EDITOR
-#=======================================
 export EDITOR=nvim
 export VISUAL=nvim
 
-#=======================================
+
 # PATHS
-#=======================================
 path+=(
-    "$HOME/.pixi/bin"
-    "$HOME/.local/bin"
-    "$HOME/.cargo/bin"
-    "/usr/local/bin"
-    "/usr/bin"
-    "$HOME/.local/share/soar/bin"
+  "$HOME/.pixi/bin"
+  "$HOME/.local/bin"
+  "$HOME/.cargo/bin"
+  "/usr/local/bin"
+  "/usr/bin"
+  "$HOME/npm-global/bin"
+  "$HOME/.local/share/soar/bin"
 )
-#========================================
+
 # FZF 
-#========================================
 source /usr/share/fzf/key-bindings.zsh
 source /usr/share/fzf/completion.zsh
-export PATH=~/.npm-global/bin:$PATH
 

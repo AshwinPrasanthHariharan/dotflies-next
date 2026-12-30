@@ -7,7 +7,7 @@ HISTSIZE=50000
 SAVEHIST=50000
 
 # 3. Tell Zsh to ignore ONLY the clear commands
-HISTORY_IGNORE="(clear|c|cls)"
+HISTORY_IGNORE=".*(clear|c|clj).*"
 
 # 4. Useful extras to keep history safe
 setopt APPEND_HISTORY       # Append to the history file, never overwrite it

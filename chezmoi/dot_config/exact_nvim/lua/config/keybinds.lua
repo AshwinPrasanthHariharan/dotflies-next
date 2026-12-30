@@ -30,3 +30,16 @@ map.set("n", "<leader>ge", function()
   local col = vim.fn.col(".")
   vim.fn.jobstart({ "emacs", string.format("+%d:%d", line, col), file }, { detach = true })
 end, { desc = "Open file in GUI Emacs" })
+
+
+vim.keymap.set("n", "<leader>mm", function()
+  if vim.fn.exists(":MathConcealToggle") == 2 then
+    vim.cmd("MathConcealToggle")
+  end
+
+  if type(_G.ToggleImages) == "function" then
+    _G.ToggleImages()
+  elseif vim.fn.exists(":ToggleImages") == 2 then
+    vim.cmd("ToggleImages")
+  end
+end, { desc = "Toggle Math Conceal & Images", silent = true })

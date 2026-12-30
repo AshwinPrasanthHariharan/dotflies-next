@@ -8,8 +8,8 @@ return {
       enabled = true,
       doc = {
         enabled = false, -- no auto-hover; use <leader>ip on demand
-        inline = false,
-        float = true,
+        inline = true,
+        float = false,
         conceal = function()
             return false
         end,

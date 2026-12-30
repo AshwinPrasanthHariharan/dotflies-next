@@ -1,6 +1,4 @@
-#:schema ./umbriel-schema.json
-#:tombi schema.strict = false
-
+#:schema https://raw.githubusercontent.com/noctalia-dev/umbriel/main/schema.json
 [appearance]
 prefer_no_csd = true                            # Prefer Umbriel's border-only decoration
 border_width = 3                                # Inner border width, 0-100 logical pixels
